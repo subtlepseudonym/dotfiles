@@ -4,9 +4,11 @@ tap "hashicorp/tap"
 
 # general utilities
 brew "gawk"
+brew "gh"
 brew "golang"
 brew "jnv"
 brew "jq"
+brew "libpq"
 brew "nvm"
 brew "pyenv"
 brew "pyenv-virtualenv"
