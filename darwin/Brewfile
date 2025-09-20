@@ -1,13 +1,15 @@
 # add brew repos
 # can untap homebrew/core and homebrew/cask since v4.0
 tap "hashicorp/tap"
-tap "homebrew/services"
 
 # general utilities
-brew "golang"
 brew "gawk"
+brew "gh"
+brew "golang"
 brew "jnv"
 brew "jq"
+brew "libpq"
+brew "nvm"
 brew "pyenv"
 brew "pyenv-virtualenv"
 brew "rbenv"
@@ -17,10 +19,10 @@ brew "hashicorp/tap/terraform"
 
 cask "brave-browser"
 cask "caffeine"
+cask "docker-desktop"
 cask "iterm2"
 cask "rectangle"
-cask "rancher"
 cask "signal"
 cask "slack"
 cask "spotify"
-cask "syncthing"
+cask "syncthing-app"
