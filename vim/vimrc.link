@@ -83,9 +83,21 @@ try
     set undodir=~/.vim/tmp/undodir//
     set undofile
 catch
+	echo 'Error setting .vim directories'
+	echo v:exception
 endtry
 
 try
 	source ${HOME}/.vim/local.vim
 catch
+	echo 'Error in local.vim'
+	echo v:exception
 endtry
+
+" Run PlugInstall if plug.vim has been loaded and there are missing plugins
+" Use bwipeout to close output tab after install
+if (exists(':PlugInstall'))
+	autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+	  \| PlugInstall --sync | bwipeout | source $MYVIMRC
+	\| endif
+endif
