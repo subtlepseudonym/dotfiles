@@ -85,7 +85,7 @@ make_vim_dir () {
 		fi
 	done
 
-	for src ('colors' 'syntax')
+	for src ('colors' 'syntax' 'autoload')
 	do
 		dir="${dotfiles_root}/vim/${src}"
 		if [[ -d "${dir}" ]]; then
