@@ -45,13 +45,15 @@ au! BufNewFile,BufReadPost *.{yaml,yml} set filetype=yaml
 au! BufNewFile,BufReadPost *.tmpl set filetype=html
 au! BufNewFile,BufReadPost *.sqlz set filetype=sql
 au! BufNewFile,BufReadPost *.{tf,tfvars} set filetype=terraform
-au! BufNewFile,BufReadPost *.{js,ts} set filetype=javascript
+au! BufNewFile,BufReadPost *.{js} set filetype=javascript
+au! BufNewFile,BufReadPost *.{ts} set filetype=typescript
 au! BufNewFile,BufReadPost *.ldg set filetype=ledger
 autocmd FileType yaml,yml setlocal shiftwidth=2 tabstop=2
 autocmd FileType html,htm setlocal shiftwidth=2 tabstop=2 expandtab
 autocmd FileType sql setlocal shiftwidth=2 tabstop=2 expandtab
 autocmd FileType terraform setlocal shiftwidth=2 tabstop=2 expandtab
 autocmd FileType javascript setlocal shiftwidth=2 tabstop=2 expandtab
+autocmd FileType typescript setlocal shiftwidth=2 tabstop=2 expandtab
 autocmd FileType ledger setlocal list
 autocmd Syntax css setlocal shiftwidth=2 tabstop=2 expandtab
 
@@ -62,6 +64,9 @@ au BufRead,BufNewFile build.earth set filetype=Earthfile
 
 " For when I forget to sudo vim a write-protected file
 command W w !sudo tee "%" > /dev/null
+
+" Force syntax highlighting from beginning of file
+autocmd BufEnter * :syntax sync fromstart
 
 " Command aliases
 fun! SetupCommandAlias(from, to)
